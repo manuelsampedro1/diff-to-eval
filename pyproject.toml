@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diff-to-eval"
+version = "0.1.0"
+description = "Turn unified diffs into reusable JSON evaluation cases for coding agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+  { name = "Manuel Sampedro" }
+]
+keywords = ["ai agents", "evals", "codex", "developer tools", "verification"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance"
+]
+
+[project.scripts]
+diff-to-eval = "diff_to_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

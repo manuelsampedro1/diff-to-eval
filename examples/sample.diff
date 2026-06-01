@@ -1,0 +1,20 @@
+diff --git a/scripts/commit_daily_update.sh b/scripts/commit_daily_update.sh
+index 1111111..2222222 100755
+--- a/scripts/commit_daily_update.sh
++++ b/scripts/commit_daily_update.sh
+@@ -10,6 +10,7 @@ if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+   echo "Not inside a git repository."
+   exit 1
+ fi
++echo "Checking expected publish paths."
+ 
+ git_name="$(git config --get user.name || true)"
+ git_email="$(git config --get user.email || true)"
+diff --git a/docs/automation-runbook.md b/docs/automation-runbook.md
+index 3333333..4444444 100644
+--- a/docs/automation-runbook.md
++++ b/docs/automation-runbook.md
+@@ -80,3 +80,4 @@ The maintenance script should skip a run when the diff only touches those surfac
+ Changes under `scripts/` are eligible for a maintenance commit when they improve artifact generation, publishing safety, or verification quality.
++Publish flows should pass exact artifact paths when they create files before the commit script runs.
+
