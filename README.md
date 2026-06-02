@@ -19,14 +19,14 @@ Good agent teams do not only prompt better. They keep examples:
 ## Install
 
 ```sh
-python -m pip install --upgrade pip
-python -m pip install -e .
+python3 -m pip install --upgrade pip
+python3 -m pip install -e .
 ```
 
 Or run without installing:
 
 ```sh
-PYTHONPATH=src python -m diff_to_eval examples/sample.diff --title "Tighten publish guard"
+PYTHONPATH=src python3 -m diff_to_eval examples/sample.diff --title "Tighten publish guard"
 ```
 
 ## Usage
@@ -92,8 +92,10 @@ These tags are intentionally boring. They are meant to seed an evaluation case, 
 ## Development
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s tests
-PYTHONPATH=src python -m diff_to_eval examples/sample.diff --title "Sample"
+make test
+make lint
+make build
+PYTHONPATH=src python3 -m diff_to_eval examples/sample.diff --title "Sample"
 ```
 
 ## Fit With The Agent Workflow Stack
@@ -104,4 +106,3 @@ PYTHONPATH=src python -m diff_to_eval examples/sample.diff --title "Sample"
 - `verify-by-change`: did closeout verification match the diff?
 - `diff-to-eval`: did this run produce a reusable eval case?
 - `agent-run-ledger`: can the run be audited later?
-
